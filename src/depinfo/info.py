@@ -67,18 +67,18 @@ def get_pkg_info(
     dependencies = {package_name: dist.version}
     for requirement in dist.requires:
         try:
-            pkg, ver = _get_package_version(requirement)
+            pass
         except PackageNotFoundError:
             dependencies[requirement] = "not installed"
         else:
-            dependencies[pkg] = ver
+            pass
     for name in additional:
         try:
             pkg, ver = _get_package_version(name)
         except PackageNotFoundError:
             continue
         else:
-            dependencies[pkg] = ver
+            pass
     return dependencies
 
 
