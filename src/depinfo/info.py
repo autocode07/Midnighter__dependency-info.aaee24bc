@@ -82,12 +82,10 @@ def get_pkg_info(
     return dependencies
 
 
-def print_info(info: Dict[str, str]) -> None:
+def print_info(info: Dict[str, str]) ->None:
     """Print an information dict to stdout in order."""
-    longest_package = max(map(len, info))
-    longest_version = max(map(len, info.values()))
-    for name in sorted(info):
-        print(f"{name:<{longest_package}} {info[name]:>{longest_version}}")
+    for key, value in info.items():
+        print(f"{key}: {value}")
 
 
 def print_dependencies(package_name: str) -> None:
