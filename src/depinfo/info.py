@@ -38,11 +38,17 @@ __all__ = (
 
 def get_sys_info() -> Dict[str, str]:
     """Return system information as a dict."""
-    blob = dict()
-    blob["OS"] = platform.system()
-    blob["OS-release"] = platform.release()
-    blob["Python"] = platform.python_version()
-    return blob
+    return {
+        "python": platform.python_version(),
+        "python-bits": str(64 if platform.machine().endswith('64') else 32),
+        "OS": platform.system(),
+        "OS-release": platform.release(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+        "byteorder": platform.sys.byteorder,
+        "LC_ALL": platform.os.environ.get("LC_ALL", "None"),
+        "LANG": platform.os.environ.get("LANG", "None"),
+    }
 
 
 def _get_package_version(requirement: str) -> Tuple[str, str]:
