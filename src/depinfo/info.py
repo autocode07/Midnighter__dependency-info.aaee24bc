@@ -62,9 +62,6 @@ def get_pkg_info(
     package_name: str,
     additional: Iterable[str] = ("pip", "flit", "pbr", "poetry", "setuptools", "wheel"),
 ) -> Dict[str, str]:
-    """Return build and package dependencies as a dict."""
-    dist = distribution(package_name)
-    dependencies = {package_name: dist.version}
     for requirement in dist.requires:
         try:
             pkg, ver = _get_package_version(requirement)
@@ -72,6 +69,8 @@ def get_pkg_info(
             dependencies[requirement] = "not installed"
         else:
             dependencies[pkg] = ver
+    """Return build and package dependencies as a dict."""
+    dependencies = {package_name: dist.version}
     for name in additional:
         try:
             pkg, ver = _get_package_version(name)
@@ -80,6 +79,7 @@ def get_pkg_info(
         else:
             dependencies[pkg] = ver
     return dependencies
+    dist = distribution(package_name)
 
 
 def print_info(info: Dict[str, str]) -> None:
